@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Daily Mood Tracker</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      width: 360px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      margin-bottom: 15px;
+    }
+
+    .moods button {
+      font-size: 18px;
+      padding: 10px;
+      margin: 6px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .moods button.active {
+      background: #6a5acd;
+      color: white;
+    }
+
+    .moods button:hover {
+      transform: scale(1.05);
+    }
+
+    .message {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    .summary {
+      margin-top: 15px;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    .reset {
+      margin-top: 15px;
+      padding: 8px;
+      width: 100%;
+      border: none;
+      border-radius: 6px;
+      background: #ff6b6b;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>Daily Mood Tracker</h1>
+
+    <div class="moods">
+      <button onclick="selectMood('Very Happy')">😄</button>
+      <button onclick="selectMood('Happy')">😊</button>
+      <button onclick="selectMood('Neutral')">😐</button>
+      <button onclick="selectMood('Sad')">😔</button>
+      <button onclick="selectMood('Very Sad')">😢</button>
+    </div>
+
+    <div class="message" id="message"></div>
+
+    <div class="summary" id="summary"></div>
+
+    <button class="reset" onclick="resetMoods()">Reset Today</button>
+  </div>
+
+  <script>
+    // Object to store mood counts
+    const moodCounts = {
+      "Very Happy": 0,
+      "Happy": 0,
+      "Neutral": 0,
+      "Sad": 0,
+      "Very Sad": 0
+    };
+
+    // Function when mood is selected
+    function selectMood(mood) {
+      moodCounts[mood]++;
+
+      document.getElementById("message").textContent =
+        "You're feeling " + mood + " today!";
+
+      // Highlight active button
+      document.querySelectorAll(".moods button").forEach(btn => {
+        btn.classList.remove("active");
+      });
+      event.target.classList.add("active");
+
+      updateSummary();
+    }
+
+    // Update summary section
+    function updateSummary() {
+      let text = "";
+      for (let mood in moodCounts) {
+        text += mood + ": " + moodCounts[mood] + "<br>";
+      }
+      document.getElementById("summary").innerHTML = text;
+    }
+
+    // Reset all moods
+    function resetMoods() {
+      for (let mood in moodCounts) {
+        moodCounts[mood] = 0;
+      }
+      document.getElementById("message").textContent = "";
+      document.getElementById("summary").innerHTML = "";
+      document.querySelectorAll(".moods button").forEach(btn => {
+        btn.classList.remove("active");
+      });
+    }
+  </script>
+</body>
+</html>
